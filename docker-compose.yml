@@ -10,8 +10,10 @@ services:
       - /srv/uptime/data:/app/data
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
-      - proxy-net
+      - edge
 
 networks:
-  proxy-net:
-    external: true
+  # Compose owns this network and names it after the project (`uptime_edge` on the VPS). Kuma and the tunnel
+  # connector in compose.tunnel.yaml share it. Not internal: public URL monitors and notifications go out through
+  # the internet, and the connector reaches Cloudflare. Docker container monitors use the socket, not a network.
+  edge: {}
