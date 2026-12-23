@@ -46,6 +46,11 @@ A group goes down when any monitor in it goes down. Each app stack's group holds
 - Docker: `subzerodev-com`, `subzerodev-web-cloudflared-1`
 - HTTP: `SubZeroDev.com - Web` → `https://subzerodev.com/`; `SubZeroDev.com www - Web` → `https://www.subzerodev.com/`
 
+### Project Air
+
+- Docker: `projectair-projectair-1`, `projectair-cloudflared-1`
+- HTTP: `Project Air - Web` → `https://projectair.subzerodev.com/__health.json`
+
 ### Platform
 
 - Docker: `portainer` (named `Portainer`), `watchdog` (named `Watchdog`), `edge-cloudflared`, `uptime`, `uptime-cloudflared-1`, `watchdog-cloudflared-1`
@@ -61,7 +66,7 @@ A group goes down when any monitor in it goes down. Each app stack's group holds
 
 ### Static sites - ChatGPT (300s)
 
-`https://<name>.subzerodev.com/` for `agentkit`, `hotcorners`, `ogrelife`, `projectair`.
+`https://<name>.subzerodev.com/` for `agentkit`, `hotcorners`, `ogrelife`.
 
 ### Host guard (TCP, `89.233.108.244`)
 
