@@ -7,6 +7,7 @@ This is the monitor layout configured in Kuma at `https://uptime.subzerodev.com`
 | Setting | Value |
 |---|---|
 | Notification | `Watchdog` (webhook, the Kuma default) on every monitor |
+| Second notification | `n8n` (webhook, `http://n8n:5678/webhook/kuma` over the private network `uptime-alerts`, with a secret header) on every monitor except groups, so that one outage is not told twice |
 | Retries | 3 before alerting, retry every 60s |
 | Interval | 60s for containers, VPS endpoints and TCP; 300s for static sites |
 | TLS | certificate-expiry alerts on for every HTTP monitor |
@@ -83,4 +84,4 @@ Kuma runs on the VPS it monitors, so it cannot alert when the whole VPS is down.
 
 ## When adding a stack
 
-Add a group named after the stack, a Docker monitor per container, and an HTTP monitor on its public health path, then update this file.
+Add a group named after the stack, a Docker monitor per container, and an HTTP monitor on its public health path. Turn on the `n8n` notification for each monitor, but not for the group. Then update this file.
