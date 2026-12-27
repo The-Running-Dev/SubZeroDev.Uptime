@@ -12,6 +12,7 @@ services:
     networks:
       - edge
       - alerts
+      - watchdog
 
 networks:
   # Compose owns this network and names it after the project (`uptime_edge` on the VPS). Kuma and the tunnel
@@ -23,3 +24,8 @@ networks:
   alerts:
     name: uptime-alerts
     internal: true
+  # Kuma calls Watchdog's restart webhook over this one. Stack `watchdog` creates it as internal, so deploy that stack
+  # first. Only Kuma and Watchdog are on it. SubZeroDev.Infra's exposure allowlist lists it.
+  watchdog:
+    name: watchdog-restart
+    external: true

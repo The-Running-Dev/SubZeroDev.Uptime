@@ -6,7 +6,7 @@ This is the monitor layout configured in Kuma at `https://uptime.subzerodev.com`
 
 | Setting | Value |
 |---|---|
-| Notification | `Watchdog` (webhook, the Kuma default) on every monitor |
+| Notification | `Watchdog` (webhook, the Kuma default, `http://watchdog/restart` over the private network `watchdog-restart`) on every monitor except `Portainer`, `Portainer - Web` and `Watchdog - Web`. It restarts the container that the monitor names |
 | Second notification | `n8n` (webhook, `http://n8n:5678/webhook/kuma` over the private network `uptime-alerts`, with a secret header) on every monitor except groups, so that one outage is not told twice |
 | Retries | 3 before alerting, retry every 60s |
 | Interval | 60s for containers, VPS endpoints and TCP; 300s for static sites |
@@ -58,6 +58,8 @@ A group goes down when any monitor in it goes down. Each app stack's group holds
 - HTTP: `Portainer - Web` → `https://containers.subzerodev.com`; `Watchdog - Web` → `https://watchdog.subzerodev.com/health`
 
 `uptime`, `watchdog` and `containers` sit behind Cloudflare Access, so an unauthenticated HTTP check proves little about the origin. Their Docker monitors are the real signal.
+
+The Portainer monitors do not notify Watchdog: Portainer updates itself at 04:00 UTC by stopping its container and starting a new one on the same data, and a restart of the old one would interfere. `Watchdog - Web` does not either, because its description names Portainer's container.
 
 ### Static sites - GitHub Pages (300s)
 
